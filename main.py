@@ -25,7 +25,8 @@ def load_model():
     num_classes = 15
     model.classifier = torch.nn.Linear(model.classifier.in_features, num_classes)
 
-    model_path = "D:\minipro\densenet121_chestxray_2.pth"
+    import os
+    model_path = os.path.join(os.path.dirname(__file__), "densenet121_chestxray_2.pth")
     state_dict = torch.load(model_path, map_location=torch.device('cpu'))
 
     # Fix key mismatch if saved with Sequential classifier
